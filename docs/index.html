@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>TaoRoute Studio — Decentralized Bittensor Subnet AI Router</title>
+<style>
+  :root {
+    --bg: #07120e;
+    --panel: #0d1f18;
+    --border: #1d4436;
+    --emerald: #2ee59d;
+    --cyan: #3ad9ff;
+    --gold: #f5c249;
+    --red: #ff5c7c;
+    --text: #e9fbf3;
+    --muted: #8fb4a5;
+  }
+  * { box-sizing: border-box; font-family: "Inter", "Segoe UI", system-ui, sans-serif; }
+  body { margin: 0; background: var(--bg); color: var(--text); padding: 18px; }
+  header {
+    display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center;
+    gap: 12px; padding: 14px 18px; background: var(--panel); border: 1px solid var(--border);
+    border-radius: 12px; margin-bottom: 14px;
+  }
+  .brand h1 { margin: 0; font-size: 20px; color: var(--emerald); }
+  .brand p { margin: 4px 0 0; font-size: 13px; color: var(--muted); }
+  .pill {
+    padding: 8px 14px; border-radius: 999px; font-weight: 700; font-size: 12px;
+    border: 1px solid var(--emerald); color: var(--emerald); background: rgba(46,229,157,0.1);
+  }
+  .grid { display: grid; grid-template-columns: 1.25fr 1fr; gap: 14px; }
+  @media (max-width: 960px) { .grid { grid-template-columns: 1fr; } }
+  .card { background: var(--panel); border: 1px solid var(--border); border-radius: 12px; padding: 16px; }
+  .card h2 { margin: 0 0 12px; font-size: 14px; color: var(--cyan); text-transform: uppercase; letter-spacing: 0.8px; }
+  label { display: block; font-size: 12px; color: var(--muted); margin: 10px 0 4px; }
+  select, textarea, input[type="range"] {
+    width: 100%; background: #071610; border: 1px solid var(--border); border-radius: 8px;
+    color: var(--text); padding: 8px 10px; font-size: 13px;
+  }
+  .sliders { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 8px; }
+  .subnets { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; margin-top: 10px; }
+  @media (max-width: 720px) { .subnets { grid-template-columns: repeat(2, 1fr); } }
+  .sn-btn {
+    cursor: pointer; padding: 8px; border-radius: 8px; border: 1px solid var(--border);
+    background: #091813; color: var(--text); font-size: 11px; text-align: left;
+  }
+  .sn-btn.down { border-color: var(--red); background: rgba(255,92,124,0.14); color: #ff9eb1; }
+  .sn-btn.winner { border-color: var(--emerald); background: rgba(46,229,157,0.16); }
+  button.primary {
+    margin-top: 12px; width: 100%; cursor: pointer; padding: 11px; border-radius: 8px;
+    border: 1px solid var(--emerald); background: #103a2a; color: var(--emerald); font-weight: 700; font-size: 14px;
+  }
+  .kpis { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin-bottom: 12px; }
+  .kpi { background: #081711; border: 1px solid #183a2d; border-radius: 8px; padding: 10px; }
+  .kpi .lbl { font-size: 11px; color: var(--muted); text-transform: uppercase; }
+  .kpi .val { font-size: 19px; font-weight: 700; margin-top: 3px; color: var(--emerald); }
+  pre {
+    background: #050f0b; border: 1px solid #153528; border-radius: 8px; padding: 10px;
+    font-size: 11.5px; color: #9dd4bc; overflow-x: auto; max-height: 215px; margin: 0;
+  }
+</style>
+</head>
+<body>
+<header>
+  <div class="brand">
+    <h1>TaoRoute Studio · Bittensor Multi-Subnet AI Router</h1>
+    <p>Track 3 Application (SN1 Apex · SN4 Targon · SN8 Taoshi · SN19 Vision · SN64 Chutes) + Live Finney Block Anchor</p>
+  </div>
+  <div id="finneyPill" class="pill">FINNEY RPC: QUERYING LIVE HEADER...</div>
+</header>
+
+<div class="grid">
+  <div class="card">
+    <h2>1. AI Workload &amp; Multi-Objective Routing</h2>
+    <label for="taskSelect">Workload Category</label>
+    <select id="taskSelect" onchange="routeNow()">
+      <option value="reasoning">Deep Reasoning / Synthesis (SN1 vs SN4 vs SN64)</option>
+      <option value="chat">Low-Latency Interactive Chat (SN4 vs SN64)</option>
+      <option value="quant">Financial Alpha &amp; Quant Signals (SN8 Taoshi)</option>
+      <option value="vision">Vision &amp; Multimodal Inference (SN19 vs SN64)</option>
+      <option value="batch">Serverless High-Volume Batch (SN64 Chutes)</option>
+    </select>
+
+    <label for="promptBox">End-User Prompt</label>
+    <textarea id="promptBox" rows="2">Synthesize multi-subnet inference cost vs latency for 50M monthly tokens</textarea>
+
+    <div class="sliders">
+      <div><label>Cost Weight: <span id="wCostVal">40</span>%</label><input id="wCost" type="range" min="0" max="100" value="40" oninput="routeNow()" /></div>
+      <div><label>Speed Weight: <span id="wSpeedVal">30</span>%</label><input id="wSpeed" type="range" min="0" max="100" value="30" oninput="routeNow()" /></div>
+      <div><label>Quality Weight: <span id="wQualVal">30</span>%</label><input id="wQual" type="range" min="0" max="100" value="30" oninput="routeNow()" /></div>
+    </div>
+
+    <label>Monthly Token Volume: <span id="volVal">50</span>M tokens/mo</label>
+    <input id="volRange" type="range" min="5" max="250" step="5" value="50" oninput="routeNow()" />
+
+    <label>Subnet Circuit-Breaker Fault Simulator (Click any subnet to simulate degradation)</label>
+    <div id="subnetRow" class="subnets"></div>
+    <button class="primary" onclick="routeNow()">Route Workload &amp; Seal Finney Receipt</button>
+  </div>
+
+  <div class="card">
+    <h2>2. Selected Subnet &amp; Decentralized Savings</h2>
+    <div class="kpis">
+      <div class="kpi"><div class="lbl">Routed Subnet</div><div id="kSubnet" class="val">SN4 Targon</div></div>
+      <div class="kpi"><div class="lbl">Expected Latency</div><div id="kLat" class="val">190 ms</div></div>
+      <div class="kpi"><div class="lbl">Monthly Savings vs Web2</div><div id="kSave" class="val">$136.00/mo</div></div>
+      <div class="kpi"><div class="lbl">Failover Circuit</div><div id="kFail" class="val">HEALTHY</div></div>
+    </div>
+    <pre id="receiptOut"></pre>
+  </div>
+</div>
+
+<script>
+const CATALOG = [
+  { netuid: 1, name: "SN1 Apex", cat: "reasoning", caps: ["reasoning", "chat"], lat: 420, cost: 0.65, base: 5.0, qual: 94.5 },
+  { netuid: 4, name: "SN4 Targon", cat: "chat", caps: ["chat", "reasoning", "code"], lat: 190, cost: 0.28, base: 3.0, qual: 91.8 },
+  { netuid: 8, name: "SN8 Taoshi", cat: "quant", caps: ["quant", "signals"], lat: 310, cost: 0.40, base: 6.5, qual: 93.2 },
+  { netuid: 19, name: "SN19 Vision", cat: "vision", caps: ["vision", "multimodal"], lat: 540, cost: 0.85, base: 8.0, qual: 92.4 },
+  { netuid: 64, name: "SN64 Chutes", cat: "batch", caps: ["batch", "chat", "vision", "reasoning"], lat: 260, cost: 0.22, base: 3.5, qual: 90.9 }
+];
+
+const degraded = new Set();
+let liveFinney = { block_height: 0, parent_hash: "querying" };
+
+async function fetchFinney() {
+  const pill = document.getElementById("finneyPill");
+  try {
+    const resp = await fetch("https://entrypoint-finney.opentensor.ai:443", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ jsonrpc: "2.0", id: 1, method: "chain_getHeader", params: [] })
+    });
+    const j = await resp.json();
+    const h = parseInt(j.result.number, 16);
+    liveFinney = { block_height: h, parent_hash: j.result.parentHash };
+    pill.textContent = `FINNEY LIVE BLOCK #${h.toLocaleString()}`;
+    routeNow();
+  } catch {
+    pill.textContent = "FINNEY RPC: BROWSER CORS FALLBACK (RUN probe_finney.py)";
+  }
+}
+
+function toggleDown(id) {
+  if (degraded.has(id)) degraded.delete(id); else degraded.add(id);
+  routeNow();
+}
+
+function score(s, wc, ws, wq) {
+  const cn = Math.max(0, (1 - s.cost / 1.5) * 100);
+  const sn = Math.max(0, (1 - s.lat / 1000) * 100);
+  const qn = s.qual;
+  const tw = Math.max(0.01, wc + ws + wq);
+  return +(((wc * cn + ws * sn + wq * qn) / tw).toFixed(2));
+}
+
+function routeNow() {
+  const task = document.getElementById("taskSelect").value;
+  const wc = +document.getElementById("wCost").value;
+  const ws = +document.getElementById("wSpeed").value;
+  const wq = +document.getElementById("wQual").value;
+  const vol = +document.getElementById("volRange").value;
+  document.getElementById("wCostVal").textContent = wc;
+  document.getElementById("wSpeedVal").textContent = ws;
+  document.getElementById("wQualVal").textContent = wq;
+  document.getElementById("volVal").textContent = vol;
+
+  let cands = CATALOG.filter((s) => s.caps.includes(task) || s.cat === task);
+  let healthy = cands.filter((s) => !degraded.has(s.netuid));
+  let failover = cands.some((s) => degraded.has(s.netuid));
+  if (healthy.length === 0) {
+    healthy = CATALOG.filter((s) => !degraded.has(s.netuid));
+    failover = true;
+  }
+  const ranked = [...healthy].sort((a, b) => score(b, wc, ws, wq) - score(a, wc, ws, wq));
+  const win = ranked[0] || CATALOG[0];
+  const saved = ((win.base - win.cost) * vol).toFixed(2);
+  const pct = (((win.base - win.cost) / win.base) * 100).toFixed(1);
+
+  document.getElementById("kSubnet").textContent = win.name;
+  document.getElementById("kLat").textContent = `${win.lat} ms`;
+  document.getElementById("kSave").textContent = `$${saved}/mo (-${pct}%)`;
+  document.getElementById("kFail").textContent = failover ? "FAILOVER ACTIVE" : "HEALTHY";
+  document.getElementById("kFail").style.color = failover ? "#f5c249" : "#2ee59d";
+
+  const row = document.getElementById("subnetRow");
+  row.innerHTML = "";
+  CATALOG.forEach((s) => {
+    const b = document.createElement("button");
+    b.className = "sn-btn" + (degraded.has(s.netuid) ? " down" : "") + (s.netuid === win.netuid ? " winner" : "");
+    b.innerHTML = `<b>${s.name}</b><br>${degraded.has(s.netuid) ? "DEGRADED" : s.lat + "ms · $" + s.cost}`;
+    b.onclick = () => toggleDown(s.netuid);
+    row.appendChild(b);
+  });
+
+  document.getElementById("receiptOut").textContent = JSON.stringify({
+    track: "2026 Bittensor Hackathon — Track 3: Build with Bittensor Subnets",
+    task,
+    selected_subnet: win.name,
+    netuid: win.netuid,
+    route_score: score(win, wc, ws, wq),
+    failover_triggered: failover,
+    degraded_netuids: [...degraded],
+    monthly_savings_usd: +saved,
+    finney_anchor: liveFinney,
+  }, null, 2);
+}
+fetchFinney();
+routeNow();
+</script>
+</body>
+</html>
