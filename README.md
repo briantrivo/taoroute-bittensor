@@ -3,6 +3,7 @@
 Built for **2026 Bittensor Global Hackathon** (**Track 3: Build with Bittensor Subnets**, complementary to our Track 2 tool `TaoLens Audit`).
 
 - **Live Web App (GitHub Pages):** https://briantrivo.github.io/taoroute-bittensor/
+- **Public 1080p Demo Video (YouTube):** https://youtu.be/pcCc1vJtfCg
 - **GitHub Repository:** https://github.com/briantrivo/taoroute-bittensor
 - **License:** MIT
 
